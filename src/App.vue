@@ -168,6 +168,8 @@ textarea {
 <script setup>
 import q from "./data/quiez.json";
 import Card from "./component/Card.vue";
+import Nav from "./component/Nav.vue";
+import { RouterView } from "vue-router";
 import { ref, watch } from "vue";
 const quizes = ref(q);
 const search = ref("");
@@ -180,12 +182,14 @@ watch(search, () => {
 
 <template>
   <main id="container">
-    <header>
+    <Nav />
+    <RouterView />
+    <!-- <header>
       <label>quies = </label>
       <input id="search" v-model.trim()="search" type="text" />
-    </header>
+    </header> -->
     <div id="option-container">
-      <Card v-for="quiz in quizes" :key="quiz.id" />
+      <!-- <Card v-for="quiz in quizes" :key="quiz.id" :quiz="quiz" /> -->
       <!-- <div class="card" v-for="quies in quizes" id="card">
         <img alt="math" :src="quies.img" />
         <span id="description">

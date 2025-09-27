@@ -1,9 +1,21 @@
+<script setup>
+import { defineProps } from "vue";
+
+const { quiz } = defineProps(["quiz"]);
+import { useRouter } from "vue-router";
+const router = useRouter();
+const navigation = () => {
+  router.push(`/quiz/${quiz.id}`);
+};
+</script>
+
 <template>
-  <div class="card">
-    <img src="" alt="" />
+  <div class="card" @click="navigation">
+    <h2>QUIZ</h2>
+    <img :src="quiz.img" alt="" />
     <div class="card-text">
-      <h2>Math</h2>
-      <p>3 questions</p>
+      <h2>{{ quiz.name }}</h2>
+      <p>{{ quiz.questions.length }} questions</p>
     </div>
   </div>
 </template>
